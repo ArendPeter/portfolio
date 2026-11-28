@@ -5,7 +5,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
-    <script type="module" crossorigin src="/assets/index-D-rJU7Ia.js"></script>
+    <script type="module" crossorigin src="/assets/index-DKBrvVyq.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-w0wcfiXi.css">
   <title>My AI Workflow Part 2 - IMPLEMENT</title>
 <link rel="canonical" href="https://arendpeter.com/blog/my-ai-workflow-part-2-implement">
@@ -34,7 +34,7 @@
 <p>Sandcastle is super flexible, which is both a blessing and a curse, since it took some trial and error for me to get settings just right. I currently have mine setup to implement all unblocked issues in parallel, and then run a reviewer agent on each of them before they get merged into my local main. From there I push them into a stacked PR in github. For some projects, I've also had sandcastle output a QA ticket with a checklist for me to manually walk through so I can confirm the change.</p>
 <p>Sandcastle is extra effective when you have backpressure setup in your project. This includes linters, unit testing, and more. I use commit hooks to run these tests on every commit. The tests along with the reviewer agent help ensure that output can be trusted.</p>
 <h2 id="pull-requests">Pull Requests</h2>
-<p>Pull Requests are ripe for innovation, for many teams it's the final frontier where there's still a human bottleneck. I wrote a post about <a href="/blog/5-solutions-to-ai-pull-request-load">5 solutions to AI Pull Request Load</a> and stacked PRs was one of them. The PRs are stacked with each PR built onto the one before, and GitHub allows you to visualize it as follows.</p>
+<p>Pull Requests are ripe for innovation, for many teams it's the final frontier where there's still a human bottleneck. I wrote a post about <a href="/blog/5-solutions-to-ai-pull-request-load">5 solutions to AI driven Pull Request load</a> and stacked PRs was one of them. The PRs are stacked with each PR built onto the one before, and GitHub allows you to visualize it as follows.</p>
 <p><img src="stacked-prs.png" alt="stacked-prs.png"></p>
 <p>Our team is still new to stacked PRs but so far I'm finding them very promising. It lets me do all the work upfront, and then I can babysit the stack from there. I have each PR starting out as a draft so that I can do the first reviews and mark each one as ready. If a change is requested, I just make the change to the specific PR, and then I ask claude to rebase all the PRs on top of it. Once approved, the PRs can be merged independently, and then we're done!</p>
 <h2 id="whats-next">What's next</h2>
