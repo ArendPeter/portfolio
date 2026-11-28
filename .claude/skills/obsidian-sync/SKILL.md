@@ -31,7 +31,8 @@ Arend drafts **Posts** in their Obsidian **Vault** and publishes them on arendpe
 - `posts/<slug>/index.md` + the Post's images in the same folder. Slug = folder name, lowercase kebab-case, **frozen once published** (it's the URL `/blog/<slug>`). Derive it from the title, short and readable.
 - Front matter lives **only in the repo**: `title` and `date` (`YYYY-MM-DD`, the publish date — default today) are required. Optional: `description` (plain text, no links; only add if Arend provides one), `updated`, `image` (share-image filename), `aliases`.
 - Title: the Vault filename minus emoji is the default; Arend may want a different one. Body must not contain `# H1`.
-- Obsidian syntax stays as-is (`![[img.png|400]]`, `[[wikilinks]]`, callouts, `%%comments%%`) — the build translates it. Wikilinks to non-Posts render as plain text, which is intended.
+- Obsidian syntax stays as-is (`![[img.png|400]]`, callouts, `%%comments%%`) — the build translates it. Wikilinks to non-Posts render as plain text, which is intended.
+- **Links to other Posts:** rewrite `[[Note]]` / `[[Note|text]]` in the repo copy as plain Markdown `[text](/blog/<slug>)`, using the target Post's repo title as the text when the Vault link had no alias. Slugs are frozen, so these never break, whereas wikilinks resolve by title (breaking when a Vault title differs from the Post's title) and display the raw note name, emoji included. Arend prefers the repo to follow blog conventions over staying compatible with Obsidian, so don't add `aliases` to make Vault names resolve.
 - Build failures: note embeds `![[Note]]`, Dataview blocks, missing images, `# H1`, bad slug, missing title/date.
 
 ## Publishing a new Post
