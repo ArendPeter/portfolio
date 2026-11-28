@@ -1,8 +1,6 @@
 ---
 title: 5 solutions to AI Pull Request Load
 date: 2026-10-17
-aliases:
-  - 5 solutions to AI driven Pull Request load
 ---
 
 ![[PR_Capacity.png]]
