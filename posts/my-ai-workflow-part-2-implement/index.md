@@ -3,7 +3,7 @@ title: My AI Workflow Part 2 - IMPLEMENT
 date: 2026-11-23
 ---
 
-In [My AI Workflow Part 1 - PLAN](/blog/my-ai-workflow-part-1-plan) we used Wayfinder to plan all the details of the feature and store the context in tickets. In this post, we'll continue where we left off by splitting the context into implementation tickets, and then generating the pull requests using sandcastle.
+In [[✅ My AI Workflow Part 1 - PLAN]] we used Wayfinder to plan all the details of the feature and store the context in tickets. In this post, we'll continue where we left off by splitting the context into implementation tickets, and then generating the pull requests using sandcastle.
 
 ## Generating Implementation Tickets
 
@@ -35,7 +35,7 @@ Sandcastle is extra effective when you have backpressure setup in your project. 
 
 ## Pull Requests
 
-Pull Requests are ripe for innovation, for many teams it's the final frontier where there's still a human bottleneck. I wrote a post about [5 solutions to AI Pull Request Load](/blog/5-solutions-to-ai-pull-request-load) and stacked PRs was one of them. The PRs are stacked with each PR built onto the one before, and GitHub allows you to visualize it as follows.
+Pull Requests are ripe for innovation, for many teams it's the final frontier where there's still a human bottleneck. I wrote a post about [[✅ 5 solutions to AI driven Pull Request load]] and stacked PRs was one of them. The PRs are stacked with each PR built onto the one before, and GitHub allows you to visualize it as follows.
 
 ![[stacked-prs.png]]
 

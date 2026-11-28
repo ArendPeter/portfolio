@@ -1,6 +1,8 @@
 ---
 title: Welcome to my blog, a Software Engineer's journey at the frontier
 date: 2026-10-14
+aliases:
+  - Blog Introduction
 ---
 
 Hi, I'm Arend Peter Castelein. I'm a Software Engineer with 10 years of experience leading projects across the big tech, start up, and non-profit sectors. AI is changing our industry fast, and like so many others I'm find myself excited but also a little intimidated.

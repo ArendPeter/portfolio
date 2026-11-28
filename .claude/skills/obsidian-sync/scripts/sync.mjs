@@ -179,7 +179,28 @@ function yamlValue(s) {
   return /^[\w][\w .,'’()?!-]*$/.test(s) && !/:\s|\s#/.test(s) ? s : JSON.stringify(s)
 }
 
-function inspect(vault, notePath) {
+// Every name a wikilink can use to reach a Post: its title plus its aliases, matched the way
+// the build matches them (case-insensitive, leading emoji ignored). Returns name -> slug.
+function postNames(repo) {
+  const postsDir = path.join(repo, 'posts')
+  const names = new Map()
+  for (const e of fs.readdirSync(postsDir, { withFileTypes: true })) {
+    if (!e.isDirectory()) continue
+    const fm =
+      splitFrontMatter(fs.readFileSync(path.join(postsDir, e.name, 'index.md'), 'utf-8'))
+        .frontMatter ?? ''
+    const unquote = (v) => v.trim().replace(/^["']|["']$/g, '')
+    const title = /^title:\s*(.+)$/m.exec(fm)?.[1]
+    const aliasBlock = /^aliases:\s*\n((?:\s+-\s+.+\n?)+)/m.exec(fm)?.[1] ?? ''
+    const aliases = [...aliasBlock.matchAll(/^\s+-\s+(.+)$/gm)].map((m) => m[1])
+    for (const n of [title, ...aliases].filter(Boolean)) {
+      names.set(stripEmoji(unquote(n)).toLowerCase(), e.name)
+    }
+  }
+  return names
+}
+
+function inspect(vault, notePath, repo) {
   const md = fs.readFileSync(notePath, 'utf-8')
   const { frontMatter, body } = splitFrontMatter(md)
   const embeds = []
@@ -194,7 +215,12 @@ function inspect(vault, notePath) {
     if (!source) problems.push(`image not found in Vault: ${target}`)
     if (!embeds.some((e) => e.name === target)) embeds.push({ name: target, size, source })
   }
-  const wikilinks = [...body.matchAll(WIKILINK_RE)].map((m) => m[1])
+  const names = postNames(repo)
+  const wikilinks = [...body.matchAll(WIKILINK_RE)].map((m) => {
+    const target = m[1].split('|')[0].split('#')[0].trim()
+    const slug = names.get(stripEmoji(target).toLowerCase())
+    return { link: m[1], renders: slug ? `link to /blog/${slug}` : 'plain text (no Post matches)' }
+  })
   mapProse(body.split('\n'), (l, i) => {
     if (/^#\s/.test(l)) problems.push(`line ${i + 1}: "# H1" heading (build fails; use ##)`)
     if (/^\s*\|.*!\[\[[^\]]*\|[^\]]*\]\]/.test(l))
@@ -244,7 +270,7 @@ function publish(vault, repo, notePath, flags) {
   const postDir = path.join(repo, 'posts', slug)
   if (fs.existsSync(postDir) && !force) fail(`${postDir} already exists; pass --force to overwrite`)
 
-  const report = inspect(vault, notePath)
+  const report = inspect(vault, notePath, repo)
   const blockers = report.problems.filter((p) => !p.includes('inside a table'))
   if (blockers.length) fail(`fix these in the note first:\n  - ${blockers.join('\n  - ')}`)
 
@@ -267,6 +293,12 @@ function publish(vault, repo, notePath, flags) {
 
   const fm = [`title: ${yamlValue(stripEmoji(title))}`, `date: ${date}`]
   if (description && description !== true) fm.push(`description: ${yamlValue(description)}`)
+  // Alias the Post by its Vault name (minus status emoji) so other notes' [[wikilinks]] to it
+  // resolve, including links written before it was published.
+  const vaultName = stripEmoji(path.basename(notePath, '.md'))
+  if (vaultName.toLowerCase() !== stripEmoji(title).toLowerCase()) {
+    fm.push(`aliases:\n  - ${yamlValue(vaultName)}`)
+  }
   const out = `---\n${fm.join('\n')}\n---\n\n${normalize(renamed)}`
 
   if (force && fs.existsSync(postDir)) {
@@ -348,7 +380,9 @@ switch (cmd) {
   }
   case 'inspect': {
     const vault = resolveVault()
-    console.log(JSON.stringify(inspect(vault, resolveNote(vault, positional[0])), null, 2))
+    console.log(
+      JSON.stringify(inspect(vault, resolveNote(vault, positional[0]), resolveRepo()), null, 2),
+    )
     break
   }
   case 'publish': {

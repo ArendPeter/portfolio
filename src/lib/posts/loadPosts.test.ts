@@ -449,6 +449,36 @@ Content.
       expect(postA.html).toContain('href="/blog/post-b"')
     })
 
+    it('drops leading emoji from the link text of an unaliased wikilink', async () => {
+      const dir = makePostsDir({
+        'post-a': {
+          md: `---
+title: Post A
+date: 2024-01-15
+description: Post A.
+---
+
+See [[✅ Post B]] and [[🐣 Unpublished Draft]].
+`,
+        },
+        'post-b': {
+          md: `---
+title: Post B
+date: 2024-01-10
+description: Post B.
+---
+
+Content.
+`,
+        },
+      })
+      const posts = await loadPosts(dir)
+      const postA = posts.find((p) => p.slug === 'post-a')!
+      expect(postA.html).toContain('<a href="/blog/post-b">Post B</a>')
+      expect(postA.html).toContain('Unpublished Draft')
+      expect(postA.html).not.toMatch(/✅|🐣/)
+    })
+
     it('throws when two posts match the same name', async () => {
       const dir = makePostsDir({
         'post-one': `---

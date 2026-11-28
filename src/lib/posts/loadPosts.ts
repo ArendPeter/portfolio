@@ -193,7 +193,7 @@ const remarkObsidianSyntax =
           const pageName = hashIdx >= 0 ? target.slice(0, hashIdx).trim() : target
           const heading = hashIdx >= 0 ? target.slice(hashIdx + 1).trim() : undefined
 
-          const displayText = aliasStr ?? pageName
+          const displayText = aliasStr ?? stripLeadingEmoji(pageName)
           const lookupKey = stripLeadingEmoji(pageName).toLowerCase()
           const resolvedSlug = nameMap.get(lookupKey)
 
