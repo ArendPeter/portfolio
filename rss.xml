@@ -4,11 +4,23 @@
         <title>Arend Peter's Blog</title>
         <link>https://arendpeter.com/</link>
         <description>Writing by Arend Peter</description>
-        <lastBuildDate>Sat, 31 Oct 2026 23:26:14 GMT</lastBuildDate>
+        <lastBuildDate>Sat, 28 Nov 2026 18:25:30 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en</language>
         <atom:link href="https://arendpeter.com/rss.xml" rel="self" type="application/rss+xml"/>
+        <item>
+            <title><![CDATA[My AI Workflow Part 2 - IMPLEMENT]]></title>
+            <link>https://arendpeter.com/blog/my-ai-workflow-part-2-implement</link>
+            <guid>https://arendpeter.com/blog/my-ai-workflow-part-2-implement</guid>
+            <pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[The pen & paper tools I use for deep work]]></title>
+            <link>https://arendpeter.com/blog/pen-and-paper-tools-for-deep-work</link>
+            <guid>https://arendpeter.com/blog/pen-and-paper-tools-for-deep-work</guid>
+            <pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>
+        </item>
         <item>
             <title><![CDATA[My AI Workflow Part 1 - PLAN]]></title>
             <link>https://arendpeter.com/blog/my-ai-workflow-part-1-plan</link>
